@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1117"/>
+      <stop offset="0.55" stop-color="#11162A"/>
+      <stop offset="1" stop-color="#17102B"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="650" y1="20" x2="1110" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFC" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#56D4DD" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#A5B4FC" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="220" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="220" rx="18" fill="url(#grid)"/>
+  <path d="M0 176C190 142 300 216 484 180s286-89 432-56 191 68 284 24" stroke="#8B7BFF" stroke-opacity=".28" stroke-width="1.5"/>
+  <path d="M0 197C181 166 321 232 500 199s277-84 419-53 186 63 281 24" stroke="#5DD6DF" stroke-opacity=".19" stroke-width="1.5"/>
+  <circle cx="946" cy="105" r="144" fill="url(#orbit)"/>
+  <circle cx="946" cy="105" r="78" stroke="#A99AFF" stroke-opacity=".48" stroke-width="1.5"/>
+  <circle cx="946" cy="105" r="48" stroke="#70DCE2" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="946" cy="105" r="18" fill="#A99AFF" fill-opacity=".9"/>
+  <ellipse cx="946" cy="105" rx="136" ry="48" transform="rotate(-28 946 105)" stroke="#A99AFF" stroke-opacity=".62" stroke-width="1.5"/>
+  <ellipse cx="946" cy="105" rx="136" ry="48" transform="rotate(32 946 105)" stroke="#70DCE2" stroke-opacity=".42" stroke-width="1.5"/>
+  <circle cx="1069" cy="39" r="5" fill="#70DCE2"/>
+  <circle cx="830" cy="160" r="4" fill="#A99AFF"/>
+  <circle cx="1021" cy="176" r="3" fill="#E6EDF3" fill-opacity=".8"/>
+  <path d="M109 58h64M141 42v32M226 130h38M245 111v38" stroke="#A99AFF" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="141" cy="58" r="4" fill="#70DCE2"/>
+  <circle cx="245" cy="130" r="4" fill="#A99AFF"/>
+</svg>
