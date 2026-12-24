@@ -1,4 +1,4 @@
-<p align="center"> <b><h1>Luna Not Unix</h1></b> </p>
+<h1 align="center">Luna Not Unix</h1>
 
 <p align="center">
   <strong>Rethinking the operating system, from the kernel boundary to the desktop.</strong>
