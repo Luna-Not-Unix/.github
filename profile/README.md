@@ -1,3 +1,5 @@
+<p align="center"> <img width="200" height="200" alt="LUNA-NOT-UNIX-PHOTO" src="https://github.com/user-attachments/assets/3bc9887d-b018-43d5-ae45-508c9489baaa" /> </p>
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/Luna-Not-Unix/.github/main/profile/assets/luna-banner.svg" alt="Abstract orbital illustration in violet and cyan" width="100%" />
 </div>
