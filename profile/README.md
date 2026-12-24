@@ -32,7 +32,7 @@ The target execution path, from platform startup to the user environment:
   <img src="https://raw.githubusercontent.com/Luna-Not-Unix/.github/main/profile/assets/architecture.svg" alt="Target boot and execution path: Firmware or UEFI, authenticated loader (planned), seL4 and LunaCore as the single hardware-owning kernel, isolated user-space services including ORBIT, then a TUI-first user environment with the separately maintained Qt desktop shell." width="100%" />
 </p>
 
-Authority should be explicit at every boundary: components receive only the capabilities and resources their contracts require. **ORBIT is intended as user-space system services, not a second kernel.** The diagram is a target model; the architecture and implementation continue to evolve.
+**Target flow:** Firmware / UEFI → authenticated loader *(planned)* → **seL4 / LunaCore** → isolated user-space services → TUI-first user environment. This is the intended topology, not a claim that every stage is implemented. Authority should be explicit at every boundary; **ORBIT is intended as user-space services, not a second kernel.**
 
 ## Projects
 
