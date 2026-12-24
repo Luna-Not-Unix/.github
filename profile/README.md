@@ -1,130 +1,74 @@
 <div align="center">
-
-<a href="https://github.com/Luna-Not-Unix">
-  <img src="https://github.com/Luna-Not-Unix.png?size=180" alt="Luna Not Unix" width="120" />
-</a>
-
-# Luna Not Unix
-
-### Rethinking the operating system, from the kernel boundary to the desktop.
-
-[![Project: LunaOS](https://img.shields.io/badge/project-LunaOS-6C63FF?style=for-the-badge)](https://github.com/Luna-Not-Unix/lunaos)
-[![Kernel: seL4](https://img.shields.io/badge/kernel-seL4-4F46A5?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos)
-[![Desktop: Qt 6](https://img.shields.io/badge/desktop-Qt_6-2D9CDB?style=for-the-badge&logo=qt&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos-desktop)
-[![System: ORBIT](https://img.shields.io/badge/system-ORBIT-F2994A?style=for-the-badge)](https://github.com/Luna-Not-Unix/Orbit)
-[![Visitors](https://komarev.com/ghpvc/?username=Luna-Not-Unix&style=for-the-badge&color=6C63FF&label=VISITORS)](https://github.com/Luna-Not-Unix)
-
+  <img src="https://raw.githubusercontent.com/Luna-Not-Unix/.github/main/profile/assets/luna-banner.svg" alt="Abstract orbital illustration in violet and cyan" width="100%" />
 </div>
 
-Luna Not Unix is an independent systems-software organization exploring a **security-first operating system**, its service architecture, and the desktop environment around it.
+<h1 align="center">Luna Not Unix</h1>
 
-> [!IMPORTANT]
-> This is an evolving engineering project. The repositories contain architecture, prototypes, experiments, and validated components—not a finished or production-certified operating system.
+<p align="center"><strong>Rethinking the operating system, from the kernel boundary to the desktop.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/Luna-Not-Unix/lunaos">Explore LunaOS</a> ·
+  <a href="https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md">Read the architecture</a> ·
+  <a href="https://github.com/Luna-Not-Unix/lunaos/issues">Get involved</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Luna-Not-Unix/lunaos"><img alt="Target kernel: seL4" src="https://img.shields.io/badge/target_kernel-seL4-6C63FF?style=flat-square" /></a>
+  <a href="https://github.com/Luna-Not-Unix/lunaos"><img alt="First environment: TUI" src="https://img.shields.io/badge/first_environment-TUI--first-4F46A5?style=flat-square" /></a>
+  <a href="https://github.com/Luna-Not-Unix/lunaos-desktop"><img alt="Desktop: Qt 6" src="https://img.shields.io/badge/desktop-Qt_6-2D9CDB?style=flat-square&logo=qt&logoColor=white" /></a>
+  <a href="https://github.com/Luna-Not-Unix"><img alt="Visitors" src="https://komarev.com/ghpvc/?username=Luna-Not-Unix&style=flat-square&color=6C63FF&label=VISITORS" /></a>
+</p>
+
+Luna Not Unix is an independent systems-software organization exploring a **security-first operating system** and the layers around it. LunaOS targets **seL4 as its single hardware-owning kernel**; services and applications are designed around explicit boundaries and least-authority capabilities. The first user environment is TUI-first, with a graphical shell developed separately.
+
+> [!NOTE]
+> This is an evolving engineering project—not a finished or production-certified operating system. The repositories include architecture, prototypes, experiments, and validated pieces of functionality.
+
+## Architecture
+
+The target execution path, from platform startup to the user environment:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Luna-Not-Unix/.github/main/profile/assets/architecture.svg" alt="Target boot and execution path: Firmware or UEFI, authenticated loader (planned), seL4 and LunaCore as the single hardware-owning kernel, isolated user-space services including ORBIT, then a TUI-first user environment with the separately maintained Qt desktop shell." width="100%" />
+</p>
+
+Authority should be explicit at every boundary: components receive only the capabilities and resources their contracts require. **ORBIT is intended as user-space system services, not a second kernel.** The diagram is a target model; the architecture and implementation continue to evolve.
 
 ## Projects
 
-<table>
-<tr>
-<td width="33%" valign="top">
+### [LunaOS](https://github.com/Luna-Not-Unix/lunaos) · the operating-system foundation
 
-### <a href="https://github.com/Luna-Not-Unix/lunaos">LunaOS</a>
+A security-first, TUI-first OS design built around seL4. The repository contains an architecture baseline, a reproducible AArch64 seL4/QEMU bring-up, and an evolving set of prototypes.
 
-[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/lunaos?style=social)](https://github.com/Luna-Not-Unix/lunaos)
+[Architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md) · [Security architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/SECURITY_ARCHITECTURE.md) · [Roadmap](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ROADMAP.md) · [Bring-up evidence](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/LUNACORE_STEP2.md)
 
-The operating-system foundation.
+### [LunaOS Desktop](https://github.com/Luna-Not-Unix/lunaos-desktop) · the graphical shell
 
-- seL4 / LunaCore architecture
-- Capability-based isolation
-- Narrow service interfaces
-- TUI-first system operation
+A native Qt 6, QML, and C++20 Wayland compositor, shell services, and desktop applications. It is maintained separately from the OS core and its security enforcement.
 
-**Docs:** [Architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md) · [Security](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/SECURITY_ARCHITECTURE.md)
+[Desktop UX direction](https://github.com/Luna-Not-Unix/lunaos-desktop/blob/main/docs/DESKTOP_UX.md) · [Integration contract](https://github.com/Luna-Not-Unix/lunaos-desktop/blob/main/docs/ORBIT_INTEGRATION.md)
 
-</td>
-<td width="33%" valign="top">
+### [ORBIT](https://github.com/Luna-Not-Unix/Orbit) · system coordination experiments
 
-### <a href="https://github.com/Luna-Not-Unix/lunaos-desktop">LunaOS Desktop</a>
+Experimental boot-flow and system-coordination work associated with LunaOS. Its implementation and architecture are still evolving; consult the repository for its current scope.
 
-[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/lunaos-desktop?style=social)](https://github.com/Luna-Not-Unix/lunaos-desktop)
+## How we approach the work
 
-The graphical environment.
+- **Least authority:** grant only the capabilities a component needs.
+- **Isolation by design:** make service and application boundaries explicit and enforceable.
+- **A small privileged base:** keep highly privileged code narrow and reviewable.
+- **Evidence over claims:** describe what a build or test demonstrates—and what it does not.
 
-- Qt 6, QML, and C++20
-- Wayland compositor and shell
-- Desktop applications and assets
-- Independent shell validation
+## Current state
 
-**Docs:** [Desktop repositories](https://github.com/Luna-Not-Unix/lunaos-desktop)
+A reproducible AArch64 seL4/QEMU bring-up is one concrete milestone. It validates a specific simulation path; it does **not** establish physical-hardware support or the security of a complete system. A production boot/update chain, supervisor, package manager, and user-facing services remain under development.
 
-</td>
-<td width="33%" valign="top">
+## Explore and contribute
 
-### <a href="https://github.com/Luna-Not-Unix/Orbit">ORBIT</a>
+Start with the [architecture baseline](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md), [security architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/SECURITY_ARCHITECTURE.md), or [roadmap](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ROADMAP.md). Browse [all repositories](https://github.com/orgs/Luna-Not-Unix/repositories), read the relevant design documents, and check existing issues before starting substantial work.
 
-[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/Orbit?style=social)](https://github.com/Luna-Not-Unix/Orbit)
-
-System coordination experiments.
-
-- Boot-flow research
-- Isolation primitives
-- Cross-component coordination
-- Implementation in evolution
-
-**Docs:** [Source and experiments](https://github.com/Luna-Not-Unix/Orbit)
-
-</td>
-</tr>
-</table>
-
-## Architecture direction
-
-| Desktop | System services | Kernel | Hardware |
-| :---: | :---: | :---: | :---: |
-| **Qt 6 · QML** | **Narrow interfaces** | **LunaCore · seL4** | **Devices & platforms** |
-
-The goal is to make authority explicit. Components receive only the resources and permissions their contracts require, rather than inheriting broad system access by default.
-
-## Engineering principles
-
-| Principle | Meaning |
-| :--- | :--- |
-| **Least authority** | Components receive only the capabilities they need. |
-| **Isolation by design** | Boundaries between services and applications are explicit and enforceable. |
-| **Small privileged base** | Privileged code stays narrow and reviewable. |
-| **Explicit ownership** | Memory, devices, scheduling, and resources have clear limits and owners. |
-| **Evidence over claims** | Builds and emulator tests demonstrate specific behavior, not certification. |
-| **Clear separation** | The OS core, system services, and desktop shell remain distinct. |
-
-## Current direction
-
-We are progressing from architecture and reproducible bring-up toward stronger capability-isolation evidence, service boundaries, and a coherent user environment.
-
-Hardware validation, adversarial testing, and independent security review remain separate requirements—not implied by a successful build or QEMU run.
-
-## Get involved
-
-Contributions, technical discussion, testing, and careful review are welcome.
-
-1. Explore the repository closest to your area of interest.
-2. Read its README and design documents before proposing changes.
-3. Check existing issues and pull requests to avoid duplication.
-4. Open an issue before beginning substantial design work.
-
-Keep proposals **concrete, testable, and consistent** with the project's security boundaries.
-
-## Explore
-
-- [LunaOS](https://github.com/Luna-Not-Unix/lunaos)
-- [LunaOS Desktop](https://github.com/Luna-Not-Unix/lunaos-desktop)
-- [ORBIT](https://github.com/Luna-Not-Unix/Orbit)
-- [All repositories](https://github.com/orgs/Luna-Not-Unix/repositories)
+Technical discussion, testing, documentation, and careful review are welcome. Keep proposals **concrete, testable, and consistent with the project's security boundaries**.
 
 ---
 
-<div align="center">
-
-**Designed with explicit boundaries. Built with evidence.**
-
-<sub>Still a work in progress.</sub>
-
-</div>
+<p align="center"><strong>Designed with explicit boundaries. Built with evidence.</strong><br /><sub>Still a work in progress.</sub></p>
