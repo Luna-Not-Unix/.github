@@ -1,68 +1,107 @@
-<h1 align="center">Luna Not Unix</h1>
+<div align="center">
 
-<p align="center">
-  <strong>Rethinking the operating system, from the kernel boundary to the desktop.</strong>
-</p>
+<a href="https://github.com/Luna-Not-Unix">
+  <img src="https://github.com/Luna-Not-Unix.png?size=180" alt="Luna Not Unix" width="120" />
+</a>
 
-<p align="center">
-  <a href="https://github.com/Luna-Not-Unix/lunaos"><img alt="LunaOS" src="https://img.shields.io/badge/project-LunaOS-6C63FF" /></a>
-  <a href="https://github.com/Luna-Not-Unix/lunaos-desktop"><img alt="Desktop" src="https://img.shields.io/badge/interface-LunaOS%20Desktop-2D9CDB" /></a>
-  <a href="https://github.com/Luna-Not-Unix/Orbit"><img alt="ORBIT" src="https://img.shields.io/badge/system-ORBIT-F2994A" /></a>
-  <a href="https://github.com/Luna-Not-Unix"><img alt="GitHub organization" src="https://img.shields.io/badge/GitHub-Luna--Not--Unix-181717?logo=github" /></a>
-</p>
+# Luna Not Unix
 
-**Luna Not Unix** is an independent systems-software organization exploring a security-first operating system, its service architecture, and the user environment around it.
+### Rethinking the operating system, from the kernel boundary to the desktop.
 
-The central project, **LunaOS**, is being designed around the seL4 microkernel and capability-based isolation. The goal is to make authority explicit: components should receive only the resources and permissions their contracts require, rather than inheriting broad system access by default.
+[![Project: LunaOS](https://img.shields.io/badge/project-LunaOS-6C63FF?style=for-the-badge)](https://github.com/Luna-Not-Unix/lunaos)
+[![Kernel: seL4](https://img.shields.io/badge/kernel-seL4-4F46A5?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos)
+[![Desktop: Qt 6](https://img.shields.io/badge/desktop-Qt_6-2D9CDB?style=for-the-badge&logo=qt&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos-desktop)
+[![System: ORBIT](https://img.shields.io/badge/system-ORBIT-F2994A?style=for-the-badge)](https://github.com/Luna-Not-Unix/Orbit)
 
-This is an evolving engineering project. The repositories contain architecture, prototypes, experiments, and validated pieces of functionality—not a finished or production-certified operating system.
+</div>
 
----
+Luna Not Unix is an independent systems-software organization exploring a **security-first operating system**, its service architecture, and the desktop environment around it.
+
+> [!IMPORTANT]
+> This is an evolving engineering project. The repositories contain architecture, prototypes, experiments, and validated components—not a finished or production-certified operating system.
 
 ## Projects
 
-### [LunaOS](https://github.com/Luna-Not-Unix/lunaos)
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### <a href="https://github.com/Luna-Not-Unix/lunaos">LunaOS</a>
+
+[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/lunaos?style=social)](https://github.com/Luna-Not-Unix/lunaos)
 
 The operating-system foundation.
 
-- Built around **seL4 / LunaCore** as the hardware-owning kernel platform in the target architecture.
-- Focused on capability-based isolation, narrow service interfaces, and a small privileged base.
-- Establishing the boot, execution, security, and resource-management foundations.
-- Taking a **TUI-first** approach to essential system operation and administration.
+- seL4 / LunaCore architecture
+- Capability-based isolation
+- Narrow service interfaces
+- TUI-first system operation
 
-Read the [architecture baseline](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md) and [security architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/SECURITY_ARCHITECTURE.md).
+**Docs:** [Architecture](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/ARCHITECTURE_BASELINE.md) · [Security](https://github.com/Luna-Not-Unix/lunaos/blob/main/docs/SECURITY_ARCHITECTURE.md)
 
-### [LunaOS Desktop](https://github.com/Luna-Not-Unix/lunaos-desktop)
+</td>
+<td width="33%" valign="top">
 
-The graphical environment, maintained separately from the operating-system core.
+### <a href="https://github.com/Luna-Not-Unix/lunaos-desktop">LunaOS Desktop</a>
 
-- Native **Qt 6, QML, and C++20** desktop shell.
-- Wayland compositor, shell services, desktop applications, and visual assets.
-- Shell-focused validation, packaging, and fuzzing infrastructure.
-- Keeps OS-core implementation and security enforcement out of the desktop repository.
+[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/lunaos-desktop?style=social)](https://github.com/Luna-Not-Unix/lunaos-desktop)
 
-### [ORBIT](https://github.com/Luna-Not-Unix/Orbit)
+The graphical environment.
 
-Experimental system coordination and boot-flow work associated with the LunaOS effort. Its implementation and architecture continue to evolve alongside the core platform; consult the repository for its current scope.
+- Qt 6, QML, and C++20
+- Wayland compositor and shell
+- Desktop applications and assets
+- Independent shell validation
 
----
+**Docs:** [Desktop repositories](https://github.com/Luna-Not-Unix/lunaos-desktop)
+
+</td>
+<td width="33%" valign="top">
+
+### <a href="https://github.com/Luna-Not-Unix/Orbit">ORBIT</a>
+
+[![Stars](https://img.shields.io/github/stars/Luna-Not-Unix/Orbit?style=social)](https://github.com/Luna-Not-Unix/Orbit)
+
+System coordination experiments.
+
+- Boot-flow research
+- Isolation primitives
+- Cross-component coordination
+- Implementation in evolution
+
+**Docs:** [Source and experiments](https://github.com/Luna-Not-Unix/Orbit)
+
+</td>
+</tr>
+</table>
+
+## Architecture direction
+
+```mermaid
+flowchart LR
+    UI[Desktop shell<br/>Qt 6 · QML] --> API[System services]
+    API --> CORE[LunaCore<br/>seL4]
+    CORE --> HW[Hardware]
+```
+
+The goal is to make authority explicit. Components receive only the resources and permissions their contracts require, rather than inheriting broad system access by default.
 
 ## Engineering principles
 
-| Principle | What it means |
-| --- | --- |
+| Principle | Meaning |
+| :--- | :--- |
 | **Least authority** | Components receive only the capabilities they need. |
-| **Isolation by design** | Separate services and applications should have explicit, enforceable boundaries. |
-| **Small privileged base** | Keep trusted, highly privileged code narrow and reviewable. |
-| **Explicit resource ownership** | Memory, devices, scheduling, and other resources need clear limits and owners. |
-| **Evidence over claims** | Builds and emulator tests demonstrate specific behavior; they are not security certification. |
-| **Clear separation of concerns** | The OS core, system services, and desktop shell have distinct responsibilities. |
+| **Isolation by design** | Boundaries between services and applications are explicit and enforceable. |
+| **Small privileged base** | Privileged code stays narrow and reviewable. |
+| **Explicit ownership** | Memory, devices, scheduling, and resources have clear limits and owners. |
+| **Evidence over claims** | Builds and emulator tests demonstrate specific behavior, not certification. |
+| **Clear separation** | The OS core, system services, and desktop shell remain distinct. |
 
 ## Current direction
 
-The work is progressing from architecture and reproducible bring-up toward stronger capability-isolation evidence, service boundaries, and a coherent user environment. Several components remain planned or experimental. Hardware validation, adversarial testing, and independent security review are separate requirements—not implied by a successful build or QEMU run.
+We are progressing from architecture and reproducible bring-up toward stronger capability-isolation evidence, service boundaries, and a coherent user environment.
 
-For the most accurate implementation status, use the documentation and validation notes in each repository.
+Hardware validation, adversarial testing, and independent security review remain separate requirements—not implied by a successful build or QEMU run.
 
 ## Get involved
 
@@ -70,12 +109,12 @@ Contributions, technical discussion, testing, and careful review are welcome.
 
 1. Explore the repository closest to your area of interest.
 2. Read its README and design documents before proposing changes.
-3. Check existing issues and pull requests to avoid duplicating work.
-4. Open an issue to discuss substantial design changes before investing in a large implementation.
+3. Check existing issues and pull requests to avoid duplication.
+4. Open an issue before beginning substantial design work.
 
-Please keep proposals concrete, testable, and consistent with the project's security boundaries.
+Keep proposals **concrete, testable, and consistent** with the project's security boundaries.
 
-## Find us
+## Explore
 
 - [LunaOS](https://github.com/Luna-Not-Unix/lunaos)
 - [LunaOS Desktop](https://github.com/Luna-Not-Unix/lunaos-desktop)
@@ -84,4 +123,10 @@ Please keep proposals concrete, testable, and consistent with the project's secu
 
 ---
 
-<p align="center"><sub>Designed with explicit boundaries. Built with evidence. Still a work in progress.</sub></p>
+<div align="center">
+
+**Designed with explicit boundaries. Built with evidence.**
+
+<sub>Still a work in progress.</sub>
+
+</div>
