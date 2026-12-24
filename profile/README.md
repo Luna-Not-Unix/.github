@@ -12,7 +12,7 @@
 [![Kernel: seL4](https://img.shields.io/badge/kernel-seL4-4F46A5?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos)
 [![Desktop: Qt 6](https://img.shields.io/badge/desktop-Qt_6-2D9CDB?style=for-the-badge&logo=qt&logoColor=white)](https://github.com/Luna-Not-Unix/lunaos-desktop)
 [![System: ORBIT](https://img.shields.io/badge/system-ORBIT-F2994A?style=for-the-badge)](https://github.com/Luna-Not-Unix/Orbit)
-[![Visitors](https://api.visitorbadge.io/api/visitors?path=Luna-Not-Unix&label=VISITORS&countColor=%236c63ff&style=for-the-badge)](https://github.com/Luna-Not-Unix)
+[![Visitors](https://komarev.com/ghpvc/?username=Luna-Not-Unix&style=for-the-badge&color=6C63FF&label=VISITORS)](https://github.com/Luna-Not-Unix)
 
 </div>
 
