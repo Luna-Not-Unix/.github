@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1000" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#151126"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7BFF"/>
+      <stop offset="1" stop-color="#58D5DE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="600" rx="18" fill="url(#bg)"/>
+  <text x="64" y="49" fill="#E6EDF3" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="2.3">TARGET BOOT &amp; EXECUTION PATH</text>
+  <rect x="802" y="25" width="134" height="30" rx="15" fill="#221C3D" stroke="#51427C"/>
+  <circle cx="821" cy="40" r="4" fill="#A99AFF"/>
+  <text x="833" y="44" fill="#C9C0FF" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="1">TARGET DESIGN</text>
+
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="64" y="78" width="872" height="70" rx="12" fill="#161B22" stroke="#343047"/>
+    <rect x="64" y="78" width="4" height="70" rx="2" fill="#A99AFF"/>
+    <circle cx="94" cy="113" r="15" fill="#26213C"/>
+    <text x="94" y="117" fill="#C9C0FF" font-size="11" font-weight="700" text-anchor="middle">01</text>
+    <text x="126" y="108" fill="#E6EDF3" font-size="17" font-weight="700">Firmware / UEFI</text>
+    <text x="126" y="129" fill="#9DA7B3" font-size="12">Platform entry point</text>
+    <text x="900" y="117" fill="#A99AFF" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">START</text>
+
+    <path d="M500 149v19" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+    <path d="m495 164 5 6 5-6" stroke="#70DCE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="64" y="172" width="872" height="70" rx="12" fill="#161B22" stroke="#343047"/>
+    <rect x="64" y="172" width="4" height="70" rx="2" fill="#8F80F7"/>
+    <circle cx="94" cy="207" r="15" fill="#26213C"/>
+    <text x="94" y="211" fill="#C9C0FF" font-size="11" font-weight="700" text-anchor="middle">02</text>
+    <text x="126" y="202" fill="#E6EDF3" font-size="17" font-weight="700">Authenticated loader</text>
+    <text x="126" y="223" fill="#9DA7B3" font-size="12">Planned: verify and hand off to the kernel</text>
+    <text x="900" y="211" fill="#C9A6FF" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">PLANNED</text>
+
+    <path d="M500 243v19" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+    <path d="m495 258 5 6 5-6" stroke="#70DCE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="64" y="266" width="872" height="70" rx="12" fill="#171A28" stroke="#51427C"/>
+    <rect x="64" y="266" width="4" height="70" rx="2" fill="#A99AFF"/>
+    <circle cx="94" cy="301" r="15" fill="#302957"/>
+    <text x="94" y="305" fill="#D9D2FF" font-size="11" font-weight="700" text-anchor="middle">03</text>
+    <text x="126" y="296" fill="#F0EDFF" font-size="17" font-weight="700">seL4 / LunaCore</text>
+    <text x="126" y="317" fill="#B0AAC8" font-size="12">Single hardware-owning kernel in the target design</text>
+    <text x="900" y="305" fill="#B6A9FF" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">KERNEL</text>
+
+    <path d="M500 337v19" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+    <path d="m495 352 5 6 5-6" stroke="#70DCE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="64" y="360" width="872" height="70" rx="12" fill="#161B22" stroke="#343047"/>
+    <rect x="64" y="360" width="4" height="70" rx="2" fill="#7D91EE"/>
+    <circle cx="94" cy="395" r="15" fill="#202943"/>
+    <text x="94" y="399" fill="#B8C7FF" font-size="11" font-weight="700" text-anchor="middle">04</text>
+    <text x="126" y="390" fill="#E6EDF3" font-size="17" font-weight="700">Isolated user-space services</text>
+    <text x="126" y="411" fill="#9DA7B3" font-size="12">ORBIT, policy and resource brokers; architecture evolving</text>
+    <text x="900" y="399" fill="#9FAEFF" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">USER SPACE</text>
+
+    <path d="M500 431v19" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
+    <path d="m495 446 5 6 5-6" stroke="#70DCE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="64" y="454" width="872" height="70" rx="12" fill="#161B22" stroke="#343047"/>
+    <rect x="64" y="454" width="4" height="70" rx="2" fill="#58D5DE"/>
+    <circle cx="94" cy="489" r="15" fill="#1C3439"/>
+    <text x="94" y="493" fill="#91EEF0" font-size="11" font-weight="700" text-anchor="middle">05</text>
+    <text x="126" y="484" fill="#E6EDF3" font-size="17" font-weight="700">User environment</text>
+    <text x="126" y="505" fill="#9DA7B3" font-size="12">TUI-first; Qt desktop shell maintained as a separate project</text>
+    <text x="900" y="493" fill="#78E1E4" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">TUI FIRST</text>
+  </g>
+
+  <path d="M64 550h872" stroke="#343047"/>
+  <text x="64" y="576" fill="#8993A2" font-family="Arial,Helvetica,sans-serif" font-size="12">Target architecture, not a claim that every stage is implemented. See the architecture baseline for details.</text>
+</svg>
